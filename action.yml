@@ -1,0 +1,38 @@
+name: 'Codex OSS Kit'
+description: 'Zero-dependency open-source maintainer toolkit for GitHub Actions security auditing and PR triage.'
+author: 'XS Wang'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  mode:
+    description: 'Command to run: audit-actions or init-agents'
+    required: false
+    default: 'audit-actions'
+  path:
+    description: 'Target repository directory to inspect'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail threshold for audit-actions: high, medium, any, or none'
+    required: false
+    default: 'high'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run codex-oss-kit
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ "${{ inputs.mode }}" = "audit-actions" ]; then
+          OUTPUT=$(node "${{ github.action_path }}/bin/codex-oss-kit.mjs" audit-actions "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}")
+          echo "$OUTPUT"
+          echo "$OUTPUT" >> "$GITHUB_STEP_SUMMARY"
+        elif [ "${{ inputs.mode }}" = "init-agents" ]; then
+          node "${{ github.action_path }}/bin/codex-oss-kit.mjs" init-agents "${{ inputs.path }}"
+        else
+          echo "Unsupported mode: ${{ inputs.mode }}" >&2
+          exit 1
+        fi
