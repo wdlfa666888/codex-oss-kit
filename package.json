@@ -1,0 +1,38 @@
+{
+  "name": "codex-oss-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "XS Wang",
+  "description": "Zero-dependency CLI & GitHub Action for open-source maintainers: PR risk triage, GitHub Actions security auditing, release notes, and Codex AGENTS.md scaffolding.",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "codex-oss-kit": "./bin/codex-oss-kit.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wdlfa666888/codex-oss-kit.git"
+  },
+  "homepage": "https://github.com/wdlfa666888/codex-oss-kit#readme",
+  "bugs": {
+    "url": "https://github.com/wdlfa666888/codex-oss-kit/issues"
+  },
+  "keywords": [
+    "codex",
+    "openai",
+    "open-source",
+    "github-actions",
+    "security",
+    "pr-triage",
+    "release-notes",
+    "agents-md",
+    "maintainer-tools",
+    "cli"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "self-audit": "node bin/codex-oss-kit.mjs audit-actions ."
+  }
+}
